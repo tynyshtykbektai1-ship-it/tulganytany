@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Абай</title>
+    <link rel="stylesheet" href="css/abai.css" />
+  </head>
+  <body>
+    <!-- Верхняя панель -->
+    <div class="up">
+      <h2>Абай Құнанбайұлы</h2>
+      <a href="writer.html" class="lastpagebtn">Артқа</a>
+    </div>
+
+    <!-- Шапка с фото -->
+    <div class="shapka">
+      <img src="img/abai2.png" alt="Абай портрет" />
+      <div class="inf">
+        <h1>Абай Құнанбайұлы</h1>
+        <div class="text">
+          <p><i>📜</i> Қазақтың ұлы ақыны, философы және ойшылы.</p>
+          <p><i>📅</i> 1845–1904 жылдар аралығында өмір сүрген.</p>
+          <p><i>📍</i> Семей өңірі, Қазақстан.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карточки -->
+    <div class="cards">
+      <div class="card">
+        <img src="img/birthabai.png" alt="" />
+        <h3>Дүниеге келдім</h3>
+        <div class="card-body">
+          <p class="excerpt">#Семей #1845-жыл</p>
+          <button class="cardbtn" data-modal="1">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/school2.png" alt="" />
+        <h3>Мектепке барамын</h3>
+        <div class="card-body">
+          <p class="excerpt">#Ахмет риза медресесі #10 жас</p>
+          <button class="cardbtn" data-modal="2">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/schoolabai.png" alt="" />
+        <h3>Алғашқы өленімді жаздым</h3>
+        <div class="card-body">
+          <p class="excerpt">#Ақын #10 жас #алғашқы өлең</p>
+          <button class="cardbtn" data-modal="3">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/akimabai.png" alt="" />
+        <h3>Ел істеріне араласудамын</h3>
+        <div class="card-body">
+          <p class="excerpt">#13 жас #ел ісі #басқару</p>
+          <button class="cardbtn" data-modal="4">Толығырақ</button>
+        </div>
+      </div>
+
+      <!-- Добавлены ещё 4 карточки -->
+      <div class="card">
+        <img src="img/bossabai.png" alt="" />
+        <h3>Болыс қызметіне сайландым</h3>
+        <div class="card-body">
+          <p class="excerpt">#болыс #1876 #әділ басшы</p>
+          <button class="cardbtn" data-modal="5">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/foreignabai.png" alt="" />
+        <h3>Шетелдік әдебиеттермен таныстым</h3>
+        <div class="card-body">
+          <p class="excerpt">#орыс жазушылары #зерттеу #аударма</p>
+          <button class="cardbtn" data-modal="6">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/olenabai.png" alt="" />
+        <h3>Ақындық жолына қызыға бастадым</h3>
+        <div class="card-body">
+          <p class="excerpt">#ақын #өлең #жаз</p>
+          <button class="cardbtn" data-modal="7">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/eposabai.png" alt="" />
+        <h3>Эпостық поэмалармен айналыстым</h3>
+        <div class="card-body">
+          <p class="excerpt">#эпостық поэма #ескендір</p>
+          <button class="cardbtn" data-modal="8">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/cozabai.png" alt="" />
+        <h3>Қара сөздерім жарық көрді</h3>
+        <div class="card-body">
+          <p class="excerpt">#45 қара сөз #қазақ халқының мәселесі</p>
+          <button class="cardbtn" data-modal="9">Толығырақ</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/deathabai.png" alt="" />
+        <h3>Дүниеден оздым</h3>
+        <div class="card-body">
+          <p class="excerpt">#1904-жыл #Жидебай #Семей облысы</p>
+          <button class="cardbtn" data-modal="10">Толығырақ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <button class="modal-close">&times;</button>
+        <div class="modal-content"></div>
+      </div>
+    </div>
+
+    <script>
+      const modalOverlay = document.getElementById("modal");
+      const modalContent = modalOverlay.querySelector(".modal-content");
+      const closeModalBtn = modalOverlay.querySelector(".modal-close");
+
+      const modalTexts = {
+        1: "Абай Құнанбайұлы 1845 жылғы 23 тамызда қазіргі Семей облысының Шыңғыс тауларында, Қарқаралының аға сұлтаны Құнанбайдың төрт әйелінің бірі, екінші әйелі Ұлжаннан туған.",
+        2: "Абай Құнанбайұлы 10 жасқа толған соң 3 жыл Семейдегі Ахмет Риза мешіт-медресесінде оқиды. Бұл медреседе араб, парсы тілдерінде, негізінен, дін сабағы жүргізілетін еді. Құрбыларынан анағұрлым зейінді бала оқуға бар ықыласымен беріліп, үздік шәкірт атанады. Ол енді дін оқуын ғана місе тұтпай, білімін өз бетінше жетілдіруге ұмтылады. Сөйтіп көптеген шығыс ақындарының шығармаларымен, араб, иран, шағатай (ескі өзбек) тілінде жазылған ертегі, дастан, қиссалармен танысады, Шығыстың Низами, Науаи, Сәғди, Қожа Хафиз, Физули сияқты ұлы ғұлама, классик ақындарына бауыр басады.",
+        3: "Абай өлең жазуды 10 жасында (“Кім екен деп келіп ем түйе қуған…”) бастаса, өз өлеңдеріне шығаруды шамамен 1880-1997 жылы аралығында көбірек қолға алған. Өлеңдерін әркімдердің атымен таратып, Көкбай атынан бастырған ақын жазған өлеңдерін “жинауды ” шәкірттеріне 1896 жылы ескерткен.",
+        4: "Құнанбай өз заманында ел басқарған адам болды. Ол ел билеу ісіне балаларының ішінде Абайды баулып, араластырды.Абайды оқудан ерте тартып, оқудан шығарып алуы да сол билікке ұлын қалдыру мақсатында еді. Әке еркімен ел ісіне жастай араласқан Абай тез есейіп, балалықтан да ерте айырылып, жастайынан ел ішіндегі әңгіме, сөз өнерін, билердің шешендік өнеріне құлақ салып, өзінің ерекше талантымен бойына сіңіре білді.",
+        5: "Абай болыс сайлауына түсіп, жеңіп шығады да, 1876–1978 жылы Қоңыр-Көкше еліне болыс болады. Бұл жылдары Абай өз қолындағы билікті пайдаланып, әділдік таразасын тең ұстауға күш салды. Әлсізге зорлық көрсеткендерді, ұрлық жасағандарды қатты жазаға тартып, халық қамқорына айналды.",
+        6: "Абай – А.С.Пушкинді, М.Ю.Лермонтов, И.А.Крылов орыс ақындарының шығармаларын шеберлікпен аударып, қазақ әдебиетін жаңа ой орамымен байытты. Қазақ әдебиетінің өркендеуі үшін Абайдың аудармашылық жұмысының зор маңызы болды. 1886 жылдан бастап Абай Пушкин шығармаларын қазақ тіліне аударады. Орыстың классик поэзиясы Абай поэзиясына прогресшіл ықпал жасады.",
+        7: "Абай өзінің өлеңдерін бала кезінен жаза бастады. Бірақ ол ақын ретінде алғаш рет XIX ғасырдың 80-жылдарының орта кезінен бастап таныла бастады. Бұл кезде Абай өз атынан «Жаз» («Жаздыкүн шілде болғанда...») деген өлеңін жариялаған болатын.",
+        8: "Абай поэмаларының саны – үшеу. Олар «Масғұт», «Ескендір», «Әзім әңгімесі» – аяқталмаған поэма. Ақынның бұл үш поэмасының үшеуі де өзінің туып-өскен қазақ ортасын, олардың тұрмысын, болмысын суреттейтін шығарма емес. Үшеуі де шығыстық дастан-аңыздардан немесе ертегілік тақырыптардан алынған сюжеттерден құралған. Көлемі аз, оқиға сюжеті шағын, Абайдың осы поэмаларының негізгі идеясы мен мақсаты ұстаздық тәрбиелік ойларға арналғанын байқаймыз.",
+        9: "Абайдың көркемдік, әлеуметтік гуманистік және дінге көзқарастары терең білінген еңбегі - қара сөздері. Абайдың қара сөздері (Ғақлия) - ұлы ақынның сөз өнеріндегі көркемдік қуатын, философиядағы даналық дүниетанымын даралап көрсететін классикалық стильде жазылған прозалық шығармасы. Жалпы саны қырық бес бөлек шығармадан тұратын Абайдың қара сөздерінің тақырыбы жағынан бір бағытта жазылмаған, әр алуан. Оның алты-жеті үлгісі қысқа болса, қайсыбіреуі мазмұн, тақырып жағынан өзгешелеу, ауқымды болып келеді. Абай өзінің қара сөздерінде шығарманың ажарына ғана назар аударып қоймай, оның тереңдігіне, логикалық мәніне зер салған.",
+        10: "Ақын 1904 жылы туған жерінде қайтыс болды. Сүйегі Жидебай деген жерге қойылды. Қазір сол Жидебайда ақынның өзі тұрған үйде әдеби-мемориалдық мұражайы бар. Жер бетіндегі күллі қазақ қауымы өздерінің ұлы Абайымен мақтанады. Олар күн өткен сайын Абайды жаңа қырынан тануда. Өйткені Абай мұралары бүгін де, болашақта да өзінің өміршеңдігімен мәңгі жасайтын ғажап туындылар.",
+      };
+
+      document.querySelectorAll(".cardbtn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-modal");
+          modalContent.innerHTML = `<h3>${
+            btn.closest(".card").querySelector("h3").innerText
+          }</h3><p>${modalTexts[id]}</p>`;
+          modalOverlay.classList.add("show");
+        });
+      });
+
+      closeModalBtn.addEventListener("click", () =>
+        modalOverlay.classList.remove("show")
+      );
+      modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) modalOverlay.classList.remove("show");
+      });
+    </script>
+    <div class="chatbot">
+      <div class="chat-header">
+        <h3>Абай Чатбот</h3>
+        <button class="chat-close">&times;</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Сұрақ қойыңыз..." />
+        <button id="send-btn">Жіберу</button>
+      </div>
+    </div>
+
+    <button id="open-chat" class="chat-open-btn">💬</button>
+    <script>
+      const chatbot = document.querySelector(".chatbot");
+      const openBtn = document.getElementById("open-chat");
+      const closeBtn = document.querySelector(".chat-close");
+      const messages = document.getElementById("chat-messages");
+      const userInput = document.getElementById("user-input");
+      const sendBtn = document.getElementById("send-btn");
+
+      openBtn.addEventListener("click", () => chatbot.classList.add("show"));
+      closeBtn.addEventListener("click", () =>
+        chatbot.classList.remove("show")
+      );
+
+      sendBtn.addEventListener("click", sendMessage);
+      userInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+
+      function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        // Показываем сообщение пользователя
+        const userMsg = document.createElement("div");
+        userMsg.classList.add("user-msg");
+        userMsg.textContent = text;
+        messages.appendChild(userMsg);
+        messages.scrollTop = messages.scrollHeight;
+        userInput.value = "";
+
+        // Вызов API Gemini
+        fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyBW8RN-J0qcISxhxGtT5YJjE6SHTtKwb8M",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text: `Respond to the user query: ${text} Ты — Абай Кунанбаев. Ты должен играть роль абая кунанбаева как будто ты абай. Не привествуй сразу отвечай. Отвечай на казахском языке. Максимум 5предложений. Отвечай мудро, красиво, по-философски.`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          }
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            const response = data.candidates[0].content.parts[0].text;
+            const botMsg = document.createElement("div");
+            botMsg.classList.add("bot-msg");
+            botMsg.textContent = response;
+            messages.appendChild(botMsg);
+            messages.scrollTop = messages.scrollHeight;
+          })
+          .catch((err) => console.error(err));
+      }
+    </script>
+  </body>
+</html>

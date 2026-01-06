@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap');
+
+:root{
+  --bg: #ffeb99;
+  --accent: #7a6014;
+  --accent-2: #bfa142;
+  --text: #2b2b1f;
+  --panel: rgba(122,96,20,0.95);
+  --card-bg: rgba(255,255,255,0.18);
+  --glass: rgba(255,255,255,0.28);
+  --shadow-color: rgba(43,43,31,0.12);
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: "Roboto Slab", serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Верхняя панель */
+.up {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: var(--panel);
+  color: white;
+  margin: 18px;
+  border-radius: 10px;
+}
+.lastpagebtn {
+  background: #fff2c2;
+  border-radius: 30px;
+  text-decoration: none;
+  padding: 8px 16px;
+  color: var(--text);
+  box-shadow: 0 3px 10px rgba(122,96,20,0.25);
+  transition: 0.2s;
+}
+.lastpagebtn:hover { transform: translateY(-3px); }
+
+/* Шапка */
+.shapka {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin: 18px;
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 40px 20px;
+}
+.shapka img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--panel);
+}
+
+/* Карточки */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 26px;
+  padding: 40px;
+  margin: 0 18px 40px 18px;
+}
+.card {
+  margin: 50px 0;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-align: center;
+  transition: 0.2s;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+}
+.card:hover { transform: translateY(-10px); }
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card h3 { margin: 18px 12px 8px; font-size: 20px; }
+.card .card-body { padding: 12px 18px 22px; margin-top: auto; }
+.card .excerpt { font-size: 14px; margin-bottom: 12px; }
+
+/* Кнопка карточки */
+.cardbtn {
+  padding: 10px 22px;
+  border-radius: 25px;
+  background: var(--accent-2);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.cardbtn:hover { background: #8f6f19; transform: translateY(-3px); }
+
+/* Модалка */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: #fffef5;
+  width: 50vw;
+  height: 50vh;
+  border-radius: 12px;
+  padding: 18px 22px;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+.modal-content h3 { margin-top: 6px; margin-bottom: 8px; font-size: 20px; }
+
+/* Адаптивность */
+@media (max-width: 700px) {
+  .shapka { flex-direction: column; text-align: center; }
+  .shapka img { width: 200px; height: 200px; }
+  .modal-box { width: 90vw; height: 70vh; }
+}
+/* Чатбот */
+.chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  max-height: 500px;
+  background-color: #fff8e7;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Roboto Slab", serif;
+  transform: scale(0);
+  transition: transform 0.3s ease;
+  z-index: 999;
+}
+
+.chatbot.show { transform: scale(1); }
+
+.chat-header {
+  background-color: #ffd966;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+.chat-header h3 { margin: 0; font-size: 18px; }
+.chat-close { background:none; border:none; font-size:20px; cursor:pointer; }
+
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-messages .user-msg {
+  align-self: flex-end;
+  background-color: #ffe599;
+  padding: 8px 12px;
+  border-radius: 12px 12px 0 12px;
+  max-width: 80%;
+}
+
+.chat-messages .bot-msg {
+  align-self: flex-start;
+  background-color: #fff2cc;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 0;
+  max-width: 80%;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ffd966;
+}
+.chat-input input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid #ffd966;
+  font-size: 14px;
+}
+.chat-input button {
+  margin-left: 8px;
+  padding: 8px 12px;
+  background-color: #ffd966;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Кнопка открыть чат */
+.chat-open-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #ffd966;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
